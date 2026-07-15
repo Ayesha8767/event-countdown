@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Countdown</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Dark/Light mode toggle -->
+  <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+
+  <h1>Event Countdown</h1>
+
+  <p id="currentDateTime" class="current-datetime"></p>
+
+  <main class="card">
+
+    <!-- Add event form -->
+    <div class="form-group">
+      <label for="eventName">Event Name</label>
+      <input type="text" id="eventName" placeholder="e.g. Birthday Party">
+    </div>
+
+    <div class="form-group">
+      <label for="eventDate">Date &amp; Time</label>
+      <input type="datetime-local" id="eventDate">
+    </div>
+
+    <button id="addBtn" class="control-btn primary">Add Event</button>
+
+    <!-- Error message for validation -->
+    <p id="errorMessage" class="error-message hidden"></p>
+
+  </main>
+
+  <!-- All saved events with their live countdowns -->
+  <section id="eventList" class="event-list"></section>
+
+  <script src="script.js"></script>
+</body>
+</html>

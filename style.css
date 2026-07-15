@@ -1,0 +1,302 @@
+/* ---------- CSS variables for light / dark themes ---------- */
+:root {
+  --bg-gradient-start: #654ea3;
+  --bg-gradient-end: #eaafc8;
+  --card-bg: #ffffff;
+  --text-color: #222;
+  --label-color: #666;
+  --border-color: #ddd;
+  --accent: #654ea3;
+  --box-bg: #f5f2fa;
+}
+
+body.dark-theme {
+  --bg-gradient-start: #232526;
+  --bg-gradient-end: #414345;
+  --card-bg: #1e1e1e;
+  --text-color: #f0f0f0;
+  --label-color: #aaa;
+  --border-color: #3a3a3a;
+  --accent: #eaafc8;
+  --box-bg: #2a2a2a;
+}
+
+/* ---------- Base page styling ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  padding: 20px;
+  transition: background 0.4s ease;
+}
+
+h1 {
+  color: #fff;
+  font-size: 2rem;
+  margin: 10px 0 6px;
+  text-align: center;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.current-datetime {
+  color: #fff;
+  font-size: 0.85rem;
+  opacity: 0.9;
+  margin-bottom: 20px;
+}
+
+/* ---------- Theme toggle button ---------- */
+.theme-toggle {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: var(--card-bg);
+  font-size: 1.2rem;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease, background 0.4s ease;
+}
+
+.theme-toggle:hover {
+  transform: scale(1.08);
+}
+
+/* ---------- Card container (add event form) ---------- */
+.card {
+  background: var(--card-bg);
+  color: var(--text-color);
+  width: 100%;
+  max-width: 420px;
+  padding: 28px 26px;
+  border-radius: 18px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+.form-group {
+  text-align: left;
+}
+
+label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--label-color);
+  margin-bottom: 6px;
+}
+
+input[type="text"],
+input[type="datetime-local"] {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--border-color);
+  border-radius: 10px;
+  font-size: 0.95rem;
+  outline: none;
+  background: var(--card-bg);
+  color: var(--text-color);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(101, 78, 163, 0.2);
+}
+
+.control-btn {
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.15s ease;
+}
+
+.control-btn.primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.control-btn.primary:hover {
+  filter: brightness(0.92);
+}
+
+.control-btn:active {
+  transform: scale(0.97);
+}
+
+.error-message {
+  color: #d93025;
+  font-weight: 600;
+  font-size: 0.88rem;
+  margin: 0;
+}
+
+/* ---------- Event list ---------- */
+.event-list {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.event-card {
+  background: var(--card-bg);
+  color: var(--text-color);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+  animation: fadeIn 0.4s ease;
+  transition: background 0.4s ease, transform 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Highlight the nearest upcoming event */
+.event-card.nearest {
+  border: 2px solid var(--accent);
+  transform: scale(1.02);
+}
+
+.event-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.event-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  word-break: break-word;
+}
+
+.nearest-badge {
+  font-size: 0.7rem;
+  background: var(--accent);
+  color: #fff;
+  padding: 3px 9px;
+  border-radius: 999px;
+  margin-left: 8px;
+  font-weight: 600;
+}
+
+.event-date {
+  font-size: 0.78rem;
+  color: var(--label-color);
+  margin-bottom: 14px;
+}
+
+/* ---------- Countdown boxes ---------- */
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.countdown-box {
+  background: var(--box-bg);
+  border-radius: 10px;
+  padding: 10px 4px;
+  text-align: center;
+}
+
+.countdown-number {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--accent);
+  display: block;
+}
+
+.countdown-label {
+  font-size: 0.65rem;
+  color: var(--label-color);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.event-started {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #2d7a3e;
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+/* ---------- Remove button ---------- */
+.remove-btn {
+  width: 100%;
+  padding: 9px;
+  border: none;
+  border-radius: 10px;
+  background: #fdeaea;
+  color: #c0392b;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.remove-btn:hover {
+  background: #f9d4d4;
+}
+
+.remove-btn:active {
+  transform: scale(0.97);
+}
+
+/* Empty state when no events have been added */
+.empty-state {
+  color: #fff;
+  text-align: center;
+  font-size: 0.9rem;
+  opacity: 0.9;
+  margin-top: 10px;
+}
+
+/* ---------- Utility ---------- */
+.hidden {
+  display: none;
+}
+
+/* ---------- Responsive tweaks ---------- */
+
+/* Tablets */
+@media (max-width: 600px) {
+  h1 {
+    font-size: 1.6rem;
+  }
+
+  .card {
+    padding: 24px 20px;
+  }
+}
+
+/* Small phones */
+@media (max-width: 360px) {
+  .countdown-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
